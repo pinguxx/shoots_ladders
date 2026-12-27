@@ -1,5 +1,4 @@
 /* Serpientes y Escaleras Online - Tabletop Board Game Aesthetic */
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
 
 :root, [data-theme="royale"] {
   /* Default Theme: Tablero Royale 🐍🪜 (Iconic Modern Tabletop) */
@@ -26,8 +25,8 @@
   --tile-border: rgba(148, 163, 184, 0.35);
   --tile-text: #0f172a;
 
-  --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-title: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-title: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 [data-theme="arcade"] {
@@ -54,8 +53,8 @@
   --tile-border: rgba(168, 85, 247, 0.28);
   --tile-text: #3b0764;
 
-  --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-title: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-title: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 [data-theme="esmeralda"] {
@@ -82,8 +81,8 @@
   --tile-border: rgba(16, 185, 129, 0.3);
   --tile-text: #064e3b;
 
-  --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-title: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-title: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 * {
@@ -364,6 +363,7 @@ body {
   border-radius: 14px;
   padding: 12px 16px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
@@ -468,7 +468,7 @@ body {
   border-radius: 10px;
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 0.98rem;
+  font-size: 16px;
   font-weight: 700;
   outline: none;
   transition: border-color 0.2s;
@@ -1608,6 +1608,8 @@ body {
 
   .app-header {
     padding: 6px 10px;
+    flex-wrap: wrap;
+    gap: 6px;
   }
   .logo-title {
     display: flex;
@@ -2070,4 +2072,18 @@ body {
 }
 .btn-secondary:active {
   transform: translateY(1px);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

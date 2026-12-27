@@ -22,7 +22,7 @@ A high-performance, real-time multiplayer web game of the classic **Serpientes y
    - **🤖 Solo Play & Bots Mode**: Play alone or fill empty slots with up to 9 automated bots (`🤖 Bot Escalador`, `🤖 Bot La Cobra`, `🤖 Bot Águila Real`, `🤖 Bot Explorador`, etc.) featuring ~1s turn cadence and spontaneous board banter shouts.
 
 3. **⚡ Express Board Mode (50 Tiles) & 100-Tile Classic**:
-   - Choose between the **Classic 100-Tile** board or the fast-paced **Express 50-Tile** board (5×10 layout) for quick 3–5 minute games on lunch breaks.
+   - Choose between the **Classic 100-Tile** board or the fast-paced **Express 50-Tile** board (5×10 layout) for quick 3 to 5 minute games on lunch breaks.
    - Express portals: 4 ladders (3➔12, 14➔28, 22➔37, 31➔46) and 4 snakes (18➔6, 32➔16, 43➔25, 49➔35).
 
 4. **⚡ Casillas de Poder (Power-Up Tiles)**:
@@ -268,7 +268,7 @@ This repository includes a multi-stage [`Dockerfile`](file:///c:/dev/shoots_ladd
 3. Connect your repository (`shoots_ladders`).
 4. Render automatically detects the `Dockerfile` and `render.yaml`.
 5. Select the **Free** instance tier and click **Apply** / **Deploy**.
-6. Within 2–3 minutes, you will receive your free public URL (e.g. `https://serpientes-y-escaleras.onrender.com`) accessible from any phone or computer worldwide!
+6. Within 2 to 3 minutes, you will receive your free public URL (e.g. `https://serpientes-y-escaleras.onrender.com`) accessible from any phone or computer worldwide!
 
 ### Español:
 1. Sube tus cambios a GitHub: `git push origin main`.

@@ -55,7 +55,9 @@ async fn get_board_api(Query(params): Query<BoardQuery>) -> impl IntoResponse {
 }
 
 async fn ws_handler(ws: WebSocketUpgrade, State(state): State<AppState>) -> impl IntoResponse {
-    ws.on_upgrade(move |socket| handle_ws_connection(socket, state))
+    ws.max_message_size(32_768)
+        .max_frame_size(32_768)
+        .on_upgrade(move |socket| handle_ws_connection(socket, state))
 }
 
 pub fn create_app(state: AppState) -> Router {
@@ -90,6 +92,10 @@ pub fn create_app(state: AppState) -> Router {
         .layer(SetResponseHeaderLayer::overriding(
             header::X_FRAME_OPTIONS,
             HeaderValue::from_static("SAMEORIGIN"),
+        ))
+        .layer(SetResponseHeaderLayer::overriding(
+            header::REFERRER_POLICY,
+            HeaderValue::from_static("strict-origin-when-cross-origin"),
         ))
         .layer(cors)
         .with_state(state)
@@ -172,6 +178,10 @@ mod tests {
             "nosniff"
         );
         assert_eq!(res.headers().get("x-frame-options").unwrap(), "SAMEORIGIN");
+        assert_eq!(
+            res.headers().get("referrer-policy").unwrap(),
+            "strict-origin-when-cross-origin"
+        );
 
         let body_bytes = axum::body::to_bytes(res.into_body(), usize::MAX)
             .await

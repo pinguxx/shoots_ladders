@@ -4,6 +4,16 @@
 (function () {
   'use strict';
 
+  function escapeHtml(str) {
+    if (str == null) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   // -------------------------------------------------------------
   // 1. Translations & State
   // -------------------------------------------------------------
@@ -1434,9 +1444,9 @@
             pCard.className = `podium-card rank-${idx + 1}`;
             pCard.innerHTML = `
               <div class="podium-rank-badge">${badges[idx]}</div>
-              <div class="podium-avatar">${p.avatar}</div>
-              <div class="podium-name">${p.name}</div>
-              <div class="podium-tile">${currentLang === "es" ? "Casilla" : "Tile"} ${p.position}</div>
+              <div class="podium-avatar">${escapeHtml(p.avatar)}</div>
+              <div class="podium-name">${escapeHtml(p.name)}</div>
+              <div class="podium-tile">${currentLang === "es" ? "Casilla" : "Tile"} ${escapeHtml(p.position)}</div>
             `;
             el.winnerPodiumList.appendChild(pCard);
           });
@@ -1451,11 +1461,11 @@
             const title = currentLang === "es" ? aw.title_es : aw.title_en;
             const detail = currentLang === "es" ? aw.detail_es : aw.detail_en;
             awCard.innerHTML = `
-              <div class="award-badge-icon">${aw.badge}</div>
+              <div class="award-badge-icon">${escapeHtml(aw.badge)}</div>
               <div class="award-badge-info">
-                <div class="award-badge-title">${title}</div>
-                <div class="award-badge-player">${aw.avatar} ${aw.player_name}</div>
-                <div class="award-badge-detail">${detail}</div>
+                <div class="award-badge-title">${escapeHtml(title)}</div>
+                <div class="award-badge-player">${escapeHtml(aw.avatar)} ${escapeHtml(aw.player_name)}</div>
+                <div class="award-badge-detail">${escapeHtml(detail)}</div>
               </div>
             `;
             el.winnerAwardsGrid.appendChild(awCard);
@@ -1737,6 +1747,8 @@
       swatch.type = "button";
       swatch.className = `color-swatch ${idx === 0 ? "selected" : ""}`;
       swatch.style.backgroundColor = col;
+      swatch.setAttribute("aria-label", `Color ${col}`);
+      swatch.title = col;
       swatch.addEventListener("click", () => {
         document.querySelectorAll(".color-swatch").forEach(s => s.classList.remove("selected"));
         swatch.classList.add("selected");

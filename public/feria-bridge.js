@@ -14,12 +14,22 @@
   // Configuración predeterminada
   const DEFAULT_HUB_URL = 'https://pinguxx.github.io/la-feria/';
   
-  // 1. Extraer parámetros de URL
+  // 1. Extraer parámetros de URL y validar hubUrl
   const urlParams = new URLSearchParams(window.location.search);
   const passId = urlParams.get('pass') || '';
   const playerName = urlParams.get('player') || urlParams.get('name') || urlParams.get('nickname') || urlParams.get('nick') || '';
   const playerAvatar = urlParams.get('avatar') || '🤼';
-  const hubUrl = urlParams.get('hub') || DEFAULT_HUB_URL;
+  const rawHubUrl = urlParams.get('hub') || DEFAULT_HUB_URL;
+  function sanitizeHubUrl(candidate) {
+    try {
+      const parsed = new URL(candidate, window.location.origin);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return parsed.href;
+      }
+    } catch (_) {}
+    return DEFAULT_HUB_URL;
+  }
+  const hubUrl = sanitizeHubUrl(rawHubUrl);
   const isFromFeria = Boolean(
     urlParams.get('hub') || 
     urlParams.get('pass') || 
@@ -192,7 +202,7 @@
         link.innerHTML = `
           <span class="feria-bridge-icon" aria-hidden="true">🎪</span>
           <span class="feria-bridge-label">Volver a la Feria</span>
-          ${playerName ? `<span class="feria-bridge-player-pill">${playerAvatar} ${escapeHtml(playerName)}</span>` : ''}
+          ${playerName ? `<span class="feria-bridge-player-pill">${escapeHtml(playerAvatar)} ${escapeHtml(playerName)}</span>` : ''}
         `;
       } else {
         link.title = 'Explorar la colección completa de Juegos Tradicionales Mexicanos en La Feria';
