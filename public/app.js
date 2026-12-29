@@ -1505,11 +1505,30 @@
       console.log("WebSocket connected.");
       const session = getStoredSession();
       const params = new URLSearchParams(window.location.search);
-      const urlRoom = params.get("room");
+      const urlRoom = (params.get("room") || "").trim().toUpperCase();
+      const urlPlayer = (params.get("player") || params.get("name") || "").trim();
+      const urlAvatar = (params.get("avatar") || "").trim();
+      const urlAuto = params.get("auto") === "1";
 
-      // Auto-reconnect ONLY when the page was refreshed while playing in a room (?room=CODE)
-      // If visiting root URL directly, present the Resume Banner without hijacking screen-welcome
-      if (session && session.roomCode && session.playerId && urlRoom && urlRoom.toUpperCase() === session.roomCode.toUpperCase()) {
+      if (urlPlayer) {
+        if (el.playerName) el.playerName.value = urlPlayer;
+        if (el.joinName) el.joinName.value = urlPlayer;
+      }
+
+      if (urlRoom && urlAuto && !currentRoom) {
+        const matchingPid = (session && session.roomCode && session.roomCode.toUpperCase() === urlRoom)
+          ? session.playerId
+          : undefined;
+        ws.send(JSON.stringify({
+          type: "join_room",
+          roomCode: urlRoom,
+          playerName: urlPlayer || (session && session.playerName) || "Jugador",
+          avatar: urlAvatar || (session && session.avatar) || selectedAvatar,
+          color: (session && session.color) || selectedColor,
+          playerId: matchingPid,
+          createIfMissing: true
+        }));
+      } else if (session && session.roomCode && session.playerId && urlRoom && urlRoom === session.roomCode.toUpperCase()) {
         if (el.reconnectingOverlay) el.reconnectingOverlay.style.display = "block";
         if (el.resumeBanner) {
           el.resumeRoomCode.textContent = session.roomCode;
@@ -1528,7 +1547,7 @@
         checkResumeBanner();
       } else if (urlRoom && !currentRoom) {
         el.tabJoin.click();
-        el.joinCode.value = urlRoom.toUpperCase();
+        el.joinCode.value = urlRoom;
       }
     };
 
